@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" rx="16" fill="#E8F5E9"/>
+  <text x="150" y="40" font-size="22" font-weight="bold" fill="#2E7D32" text-anchor="middle">🟢 Niveau FACILE</text>
+  <text x="150" y="80" font-size="14" fill="#388E3C" text-anchor="middle">Mots courts et courants</text>
+  <text x="150" y="110" font-size="12" fill="#555" text-anchor="middle">CHAT · CHIEN · MAISON · ARBRE</text>
+  <text x="150" y="140" font-size="12" fill="#555" text-anchor="middle">TABLE · SOLEIL · LUNE · FLEUR</text>
+  <rect x="80" y="160" width="140" height="28" rx="14" fill="#43A047"/>
+  <text x="150" y="179" font-size="13" font-weight="bold" fill="white" text-anchor="middle">Base : 100 pts</text>
+</svg>

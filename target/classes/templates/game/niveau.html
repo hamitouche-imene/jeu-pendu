@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Choisir un Niveau - Pendu</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="page-niveau">
+<div class="container">
+    <div class="carte niveau-carte">
+        <h1>🎯 Choisissez votre niveau</h1>
+        <p>Bonjour <strong th:text="${joueur.nom}"></strong>, choisissez la difficulté :</p>
+
+        <div class="niveaux-grid">
+
+            <form th:action="@{/jeu/nouvelle}" method="post">
+                <input type="hidden" name="niveau" value="1"/>
+                <button type="submit" class="niveau-btn niveau-facile">
+                    <img th:src="@{/static/images/niveau-facile.svg}" alt="Niveau Facile" class="niveau-img"/>
+                    <span class="niveau-nom">Facile</span>
+                    <span class="niveau-desc">Mots courts et courants</span>
+                    <span class="niveau-score">+100 pts base</span>
+                </button>
+            </form>
+
+            <form th:action="@{/jeu/nouvelle}" method="post">
+                <input type="hidden" name="niveau" value="2"/>
+                <button type="submit" class="niveau-btn niveau-moyen">
+                    <img th:src="@{/static/images/niveau-moyen.svg}" alt="Niveau Moyen" class="niveau-img"/>
+                    <span class="niveau-nom">Moyen</span>
+                    <span class="niveau-desc">Mots plus longs</span>
+                    <span class="niveau-score">+200 pts base</span>
+                </button>
+            </form>
+
+            <form th:action="@{/jeu/nouvelle}" method="post">
+                <input type="hidden" name="niveau" value="3"/>
+                <button type="submit" class="niveau-btn niveau-difficile">
+                    <img th:src="@{/static/images/niveau-difficile.svg}" alt="Niveau Difficile" class="niveau-img"/>
+                    <span class="niveau-nom">Difficile</span>
+                    <span class="niveau-desc">Mots complexes</span>
+                    <span class="niveau-score">+300 pts base</span>
+                </button>
+            </form>
+
+        </div>
+
+        <div class="niveau-info">
+            <p>💡 Bonus : <strong>+20 pts</strong> par erreur évitée</p>
+            <p>❤️ Vous avez <strong>6 vies</strong> par partie</p>
+        </div>
+
+        <a th:href="@{/menu}" class="btn btn-secondary">← Retour au menu</a>
+    </div>
+</div>
+</body>
+</html>

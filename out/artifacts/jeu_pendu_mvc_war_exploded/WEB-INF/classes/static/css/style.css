@@ -1,0 +1,380 @@
+/* ============================================================
+   PENDU - Feuille de style principale
+   ============================================================ */
+
+/* ── Variables ── */
+:root {
+    --primary: #4A148C;
+    --primary-light: #7B1FA2;
+    --primary-dark: #2D006B;
+    --secondary: #FF6F00;
+    --success: #2E7D32;
+    --danger: #C62828;
+    --info: #0277BD;
+    --bg: #F3E5F5;
+    --bg-card: #FFFFFF;
+    --text: #212121;
+    --text-light: #757575;
+    --border: #CE93D8;
+    --shadow: 0 4px 20px rgba(74, 20, 140, 0.15);
+    --radius: 16px;
+    --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ── Container ── */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ── Cartes ── */
+.carte {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 24px;
+}
+.carte-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* ── Boutons ── */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary  { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-secondary { background: #757575; color: white; }
+.btn-secondary:hover { background: #616161; }
+.btn-danger   { background: var(--danger); color: white; }
+.btn-danger:hover { background: #B71C1C; }
+.btn-info     { background: var(--info); color: white; }
+.btn-info:hover { background: #01579B; }
+.btn-large    { padding: 16px 32px; font-size: 1.1rem; }
+.btn-sm       { padding: 8px 16px; font-size: 0.875rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ── Alertes ── */
+.alerte { padding: 12px 20px; border-radius: 10px; margin-bottom: 16px; }
+.alerte-info { background: #E3F2FD; border-left: 4px solid var(--info); color: var(--info); }
+
+/* ── Badge ── */
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.badge-niveau { background: var(--primary); color: white; }
+
+/* ============================================================
+   PAGE ACCUEIL
+   ============================================================ */
+.page-accueil { background: linear-gradient(135deg, #4A148C 0%, #880E4F 100%); }
+
+.accueil-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+}
+
+.accueil-header { text-align: center; color: white; }
+.pendu-logo-ascii pre {
+    color: #CE93D8;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    display: inline-block;
+}
+.titre-jeu { font-size: 2.5rem; font-weight: 800; margin: 16px 0 8px; }
+.sous-titre { font-size: 1.1rem; opacity: 0.85; }
+
+.connexion-carte {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+.connexion-carte h2 { margin-bottom: 20px; color: var(--primary); }
+
+.form-connexion { display: flex; flex-direction: column; gap: 12px; }
+.input-nom {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.input-nom:focus { border-color: var(--primary); }
+
+.classement-carte { width: 100%; max-width: 500px; }
+.classement-carte h2 { margin-bottom: 16px; color: var(--primary); }
+
+/* ============================================================
+   PAGE MENU
+   ============================================================ */
+.page-menu { background: var(--bg); }
+
+.menu-container { max-width: 600px; }
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.menu-header h1 { color: var(--primary); font-size: 2rem; }
+
+.joueur-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+}
+.joueur-nom { font-weight: 700; color: var(--primary); }
+.joueur-score { color: var(--secondary); font-weight: 600; }
+
+.menu-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-item {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.stat-valeur { display: block; font-size: 2rem; font-weight: 800; color: var(--primary); }
+.stat-label  { font-size: 0.8rem; color: var(--text-light); }
+
+.menu-boutons { display: flex; flex-direction: column; gap: 12px; }
+.menu-boutons .btn { width: 100%; }
+
+/* ============================================================
+   PAGE NIVEAUX
+   ============================================================ */
+.page-niveau { background: var(--bg); }
+.niveau-carte { max-width: 700px; margin: 40px auto; text-align: center; }
+.niveau-carte h1 { color: var(--primary); margin-bottom: 10px; }
+
+.niveaux-grid { display: flex; gap: 16px; margin: 24px 0; justify-content: center; flex-wrap: wrap; }
+.niveaux-grid form { flex: 1; min-width: 160px; }
+
+.niveau-btn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px 16px;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    box-shadow: var(--shadow);
+}
+.niveau-btn:hover { transform: translateY(-4px); }
+
+.niveau-facile   { border-color: #43A047; }
+.niveau-facile:hover   { background: #E8F5E9; }
+.niveau-moyen    { border-color: #FB8C00; }
+.niveau-moyen:hover    { background: #FFF3E0; }
+.niveau-difficile { border-color: #E53935; }
+.niveau-difficile:hover { background: #FFEBEE; }
+
+.niveau-img { width: 100%; max-width: 200px; border-radius: 10px; margin-bottom: 4px; }
+.niveau-emoji  { font-size: 2.5rem; }
+.niveau-nom    { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.niveau-desc   { font-size: 0.85rem; color: var(--text-light); }
+.niveau-score  { font-size: 0.8rem; font-weight: 700; background: var(--primary); color: white; padding: 3px 10px; border-radius: 999px; }
+
+.niveau-info { margin: 16px 0; color: var(--text-light); line-height: 2; }
+
+/* ============================================================
+   PAGE JEU
+   ============================================================ */
+.page-jeu { background: linear-gradient(180deg, #EDE7F6 0%, #F3E5F5 100%); min-height: 100vh; }
+
+.jeu-container { max-width: 1000px; }
+
+.jeu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.jeu-header h1 { font-size: 1.5rem; }
+.jeu-info-left, .jeu-info-right { display: flex; align-items: center; gap: 10px; }
+.joueur-nom-badge { font-weight: 700; font-size: 1rem; }
+.score-badge { background: var(--secondary); padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+
+.jeu-main {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* ── Dessin pendu ── */
+.pendu-zone {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    flex: 0 0 220px;
+}
+.pendu-svg { display: block; margin: 0 auto 12px; }
+.pendu-img { width: 220px; height: 260px; object-fit: contain; display: block; margin: 0 auto 12px; border-radius: 12px; }
+.vies-container { font-size: 1.3rem; margin: 8px 0 4px; }
+.vie { display: inline-block; margin: 0 1px; }
+.erreurs-texte { color: var(--text-light); font-size: 0.9rem; }
+
+/* ── Droite ── */
+.jeu-droite {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── Mot masqué ── */
+.mot-zone { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); text-align: center; }
+.mot-masque { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.lettre-case {
+    display: inline-flex;
+    width: 38px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border-bottom: 3px solid var(--primary);
+    text-transform: uppercase;
+    color: var(--primary);
+    transition: all 0.3s;
+}
+.lettre-trouvee { color: var(--success); border-color: var(--success); background: #E8F5E9; border-radius: 6px; }
+.mot-longueur { color: var(--text-light); font-size: 0.9rem; }
+
+/* ── Saisie ── */
+.saisie-zone { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.form-lettre { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+.form-lettre label { font-weight: 600; }
+.input-lettre {
+    width: 60px;
+    height: 50px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+}
+.input-lettre:focus { border-color: var(--primary); }
+
+/* ── Clavier ── */
+.clavier { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.touche {
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--primary);
+}
+.touche:hover:not(:disabled) { background: var(--primary); color: white; transform: scale(1.1); }
+.touche-trouvee { background: #E8F5E9 !important; border-color: var(--success) !important; color: var(--success) !important; }
+.touche-ratee   { background: #FFEBEE !important; border-color: var(--danger) !important; color: var(--danger) !important; text-decoration: line-through; }
+.touche:disabled { cursor: not-allowed; }
+
+/* ── Lettres ratées ── */
+.lettres-ratees { margin: 8px 0; color: var(--danger); font-weight: 600; }
+.lettre-ratee { display: inline-block; margin: 0 3px; padding: 2px 8px; background: #FFEBEE; border-radius: 6px; }
+
+.form-sauvegarde { margin-top: 12px; }
+
+/* ── Fin de partie ── */
+.fin-partie-message {
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 2;
+}
+.victoire { background: #E8F5E9; border: 3px solid var(--success); color: var(--success); }
+.defaite  { background: #FFEBEE; border: 3px solid var(--danger); color: var(--danger); }
+.fin-boutons { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+
+/* ============================================================
+   CLASSEMENT
+   ============================================================ */
+.page-classement { background: var(--bg); }
+
+.table-classement {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-classement th, .table-classement td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #EEE;
+}
+.table-classement th { font-weight: 700; color: var(--primary); background: #F8F8F8; }
+.table-classement tr.or   { background: #FFFDE7; }
+.table-classement tr.argent { background: #F5F5F5; }
+.table-classement tr.bronze { background: #FFF3E0; }
+.table-classement tr:hover { background: #F3E5F5; }
+.table-grande th, .table-grande td { padding: 14px 20px; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 650px) {
+    .jeu-main { flex-direction: column; }
+    .pendu-zone { flex: unset; width: 100%; }
+    .niveaux-grid { flex-direction: column; }
+    .menu-stats { flex-direction: column; }
+    .jeu-header { flex-direction: column; gap: 10px; text-align: center; }
+}

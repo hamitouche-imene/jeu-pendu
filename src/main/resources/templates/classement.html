@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Classement - Jeu du Pendu</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="page-classement">
+<div class="container">
+    <div class="carte">
+        <div class="carte-header">
+            <h1>🏆 Classement Général</h1>
+            <a th:href="@{/menu}" class="btn btn-secondary">← Retour</a>
+        </div>
+
+        <table class="table-classement table-grande">
+            <thead>
+                <tr>
+                    <th>Rang</th>
+                    <th>Joueur</th>
+                    <th>Score Total</th>
+                    <th>Victoires</th>
+                    <th>Parties Jouées</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="j, stat : ${classement}"
+                    th:classappend="${stat.index == 0} ? 'or' : (${stat.index == 1} ? 'argent' : (${stat.index == 2} ? 'bronze' : ''))">
+                    <td>
+                        <span th:if="${stat.index == 0}">🥇</span>
+                        <span th:if="${stat.index == 1}">🥈</span>
+                        <span th:if="${stat.index == 2}">🥉</span>
+                        <span th:if="${stat.index >= 3}" th:text="${stat.count}"></span>
+                    </td>
+                    <td th:text="${j.nom}"></td>
+                    <td th:text="${j.scoreTotal}"></td>
+                    <td th:text="${j.partiesGagnees}"></td>
+                    <td th:text="${j.partiesJouees}"></td>
+                </tr>
+                <tr th:if="${classement.empty}">
+                    <td colspan="5" style="text-align:center">Aucun joueur pour le moment.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

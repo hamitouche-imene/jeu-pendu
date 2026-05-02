@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" rx="16" fill="#FFEBEE"/>
+  <text x="150" y="40" font-size="20" font-weight="bold" fill="#B71C1C" text-anchor="middle">🔴 Niveau DIFFICILE</text>
+  <text x="150" y="80" font-size="14" fill="#C62828" text-anchor="middle">Mots complexes</text>
+  <text x="150" y="110" font-size="11" fill="#555" text-anchor="middle">ARCHITECTURE · PHILOSOPHIE</text>
+  <text x="150" y="135" font-size="11" fill="#555" text-anchor="middle">MATHEMATIQUES · INTELLIGENCE</text>
+  <rect x="80" y="160" width="140" height="28" rx="14" fill="#E53935"/>
+  <text x="150" y="179" font-size="13" font-weight="bold" fill="white" text-anchor="middle">Base : 300 pts</text>
+</svg>

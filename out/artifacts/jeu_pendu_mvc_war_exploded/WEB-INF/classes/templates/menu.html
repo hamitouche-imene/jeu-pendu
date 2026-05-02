@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Jeu du Pendu</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="page-menu">
+
+<div class="container menu-container">
+
+    <div class="menu-header">
+        <h1>🪢 Jeu du Pendu</h1>
+        <div class="joueur-info">
+            <span class="avatar">👤</span>
+            <span class="joueur-nom" th:text="${joueur.nom}"></span>
+            <span class="joueur-score">⭐ <span th:text="${joueur.scoreTotal}"></span> pts</span>
+        </div>
+    </div>
+
+    <div class="menu-stats">
+        <div class="stat-item">
+            <span class="stat-valeur" th:text="${joueur.partiesJouees}">0</span>
+            <span class="stat-label">Parties jouées</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-valeur" th:text="${joueur.partiesGagnees}">0</span>
+            <span class="stat-label">Victoires</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-valeur" th:text="${joueur.scoreTotal}">0</span>
+            <span class="stat-label">Score total</span>
+        </div>
+    </div>
+
+    <!-- Message si pas de sauvegarde -->
+    <div th:if="${param.noSave}" class="alerte alerte-info">
+        ℹ️ Aucune partie sauvegardée trouvée.
+    </div>
+
+    <div class="menu-boutons">
+        <a th:href="@{/jeu/niveau}" class="btn btn-primary btn-large">
+            🎮 Nouvelle Partie
+        </a>
+        <a th:href="@{/jeu/reprendre}" class="btn btn-secondary btn-large">
+            💾 Reprendre une Partie
+        </a>
+        <a th:href="@{/classement}" class="btn btn-info btn-large">
+            🏆 Classement
+        </a>
+        <a th:href="@{/deconnexion}" class="btn btn-danger btn-large">
+            🚪 Déconnexion
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

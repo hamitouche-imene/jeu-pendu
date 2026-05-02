@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Jouer - Jeu du Pendu</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="page-jeu">
+
+<div class="container jeu-container">
+
+    <!-- En-tête -->
+    <div class="jeu-header">
+        <div class="jeu-info-left">
+            <span class="badge badge-niveau" th:text="${nomNiveau}"></span>
+            <span class="joueur-nom-badge" th:text="${joueur.nom}"></span>
+        </div>
+        <h1>🪢 Jeu du Pendu</h1>
+        <div class="jeu-info-right">
+            <span class="score-badge">⭐ <span th:text="${joueur.scoreTotal}"></span></span>
+        </div>
+    </div>
+
+    <!-- Zone principale -->
+    <div class="jeu-main">
+
+        <!-- Image du pendu (PNG) -->
+        <div class="pendu-zone">
+            <!-- Image de victoire -->
+            <img th:if="${partie.statut == 'GAGNEE'}"
+                 th:src="@{/static/images/pendu_win.png}"
+                 alt="Victoire" class="pendu-img"/>
+
+            <!-- Image de defaite -->
+            <img th:if="${partie.statut == 'PERDUE'}"
+                 th:src="@{/static/images/pendu_lose.png}"
+                 alt="Defaite" class="pendu-img"/>
+
+            <!-- Image selon le nombre d'erreurs (partie en cours) -->
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 0}"
+                 th:src="@{/static/images/pendu_0.png}" alt="0 erreur" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 1}"
+                 th:src="@{/static/images/pendu_1.png}" alt="1 erreur" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 2}"
+                 th:src="@{/static/images/pendu_2.png}" alt="2 erreurs" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 3}"
+                 th:src="@{/static/images/pendu_3.png}" alt="3 erreurs" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 4}"
+                 th:src="@{/static/images/pendu_4.png}" alt="4 erreurs" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 5}"
+                 th:src="@{/static/images/pendu_5.png}" alt="5 erreurs" class="pendu-img"/>
+            <img th:if="${partie.statut == 'EN_COURS' and partie.erreurs == 6}"
+                 th:src="@{/static/images/pendu_6.png}" alt="6 erreurs" class="pendu-img"/>
+
+            <!-- Vies restantes -->
+            <div class="vies-container">
+                <span th:each="i : ${#numbers.sequence(1, maxErreurs)}">
+                    <span th:if="${i <= (maxErreurs - partie.erreurs)}" class="vie vie-ok">❤️</span>
+                    <span th:if="${i > (maxErreurs - partie.erreurs)}" class="vie vie-perdue">🖤</span>
+                </span>
+            </div>
+            <p class="erreurs-texte">
+                <span th:text="${partie.erreurs}">0</span> /
+                <span th:text="${maxErreurs}">6</span> erreurs
+            </p>
+        </div>
+
+        <!-- Zone de jeu droite -->
+        <div class="jeu-droite">
+
+            <!-- Mot masqué -->
+            <div class="mot-zone">
+                <div class="mot-masque">
+                    <span th:each="lettre : ${masque}" class="lettre-case"
+                          th:classappend="${lettre != '_'} ? ' lettre-trouvee'"
+                          th:text="${lettre}"></span>
+                </div>
+                <p class="mot-longueur">
+                    Mot de <span th:text="${#strings.length(partie.mot)}"></span> lettre(s)
+                    — Niveau : <strong th:text="${nomNiveau}"></strong>
+                </p>
+            </div>
+
+            <!-- Message fin de partie -->
+            <div th:if="${partieTerminee != null and partieTerminee}" class="fin-partie-message"
+                 th:classappend="${partie.statut == 'GAGNEE'} ? ' victoire' : ' defaite'">
+                <div th:if="${partie.statut == 'GAGNEE'}">
+                    🎉 Bravo ! Vous avez gagné !<br>
+                    <strong>+<span th:text="${partie.score}"></span> points</strong>
+                </div>
+                <div th:if="${partie.statut == 'PERDUE'}">
+                    💀 Perdu ! Le mot était : <strong th:text="${partie.mot}"></strong>
+                </div>
+                <div class="fin-boutons">
+                    <a th:href="@{/jeu/niveau}" class="btn btn-primary">🔄 Rejouer</a>
+                    <a th:href="@{/menu}" class="btn btn-secondary">🏠 Menu</a>
+                </div>
+            </div>
+
+            <!-- Saisie lettre -->
+            <div th:if="${partieTerminee == null or !partieTerminee}" class="saisie-zone">
+                <form th:action="@{/jeu/lettre/{id}(id=${partie.id})}" method="post" class="form-lettre" id="formLettre">
+                    <label>Proposer une lettre :</label>
+                    <input type="text" name="lettre" maxlength="1" id="inputLettre"
+                           class="input-lettre" placeholder="A-Z" autocomplete="off" autofocus/>
+                    <button type="submit" class="btn btn-primary">Valider</button>
+                </form>
+
+                <!-- Clavier virtuel -->
+                <div class="clavier">
+                    <th:block th:each="lettre : ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.toCharArray()}">
+                        <form th:action="@{/jeu/lettre/{id}(id=${partie.id})}" method="post" style="display:inline">
+                            <input type="hidden" name="lettre" th:value="${lettre}"/>
+                            <button type="submit"
+                                    th:text="${lettre}"
+                                    th:disabled="${lettresEssayees.contains(lettre)}"
+                                    th:classappend="${lettresEssayees.contains(lettre)} ?
+                                        (${lettresRatees.contains(lettre)} ? ' touche-ratee' : ' touche-trouvee') :
+                                        ''"
+                                    class="touche">
+                            </button>
+                        </form>
+                    </th:block>
+                </div>
+
+                <!-- Lettres ratées -->
+                <div class="lettres-ratees" th:if="${!lettresRatees.empty}">
+                    <span>❌ Erreurs : </span>
+                    <span th:each="l : ${lettresRatees}" class="lettre-ratee" th:text="${l}"></span>
+                </div>
+
+                <!-- Sauvegarder -->
+                <form th:action="@{/jeu/sauvegarder/{id}(id=${partie.id})}" method="post" class="form-sauvegarde">
+                    <button type="submit" class="btn btn-secondary btn-sm">💾 Sauvegarder &amp; Quitter</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Soumettre automatiquement quand on tape une lettre
+    document.getElementById('inputLettre')?.addEventListener('input', function() {
+        if (this.value.length === 1 && /[a-zA-Z]/.test(this.value)) {
+            document.getElementById('formLettre').submit();
+        }
+    });
+</script>
+
+</body>
+</html>

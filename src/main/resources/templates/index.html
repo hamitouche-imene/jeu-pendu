@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu du Pendu</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="page-accueil">
+
+<div class="container accueil-container">
+
+    <!-- Logo / Titre -->
+    <div class="accueil-header">
+        <div class="pendu-logo-ascii">
+            <pre>
+  ┌───┐
+  │   |
+  O   |
+ /|\  |
+ / \  |
+      |
+══════╧══
+            </pre>
+        </div>
+        <h1 class="titre-jeu">🪢 Le Jeu du Pendu</h1>
+        <p class="sous-titre">Testez votre vocabulaire !</p>
+    </div>
+
+    <!-- Formulaire connexion -->
+    <div class="carte connexion-carte">
+        <h2>✏️ Entrer votre nom</h2>
+        <form th:action="@{/connexion}" method="post" class="form-connexion">
+            <input type="text" name="nom" placeholder="Votre pseudo..." maxlength="20" required
+                   class="input-nom" autofocus />
+            <button type="submit" class="btn btn-primary btn-large">Jouer !</button>
+        </form>
+    </div>
+
+    <!-- Classement rapide -->
+    <div class="carte classement-carte" th:if="${!classement.empty}">
+        <h2>🏆 Top Joueurs</h2>
+        <table class="table-classement">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Joueur</th>
+                    <th>Score</th>
+                    <th>Victoires</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="j, stat : ${classement}" th:if="${stat.index < 5}"
+                    th:classappend="${stat.index == 0} ? 'or' : (${stat.index == 1} ? 'argent' : (${stat.index == 2} ? 'bronze' : ''))">
+                    <td>
+                        <span th:if="${stat.index == 0}">🥇</span>
+                        <span th:if="${stat.index == 1}">🥈</span>
+                        <span th:if="${stat.index == 2}">🥉</span>
+                        <span th:if="${stat.index >= 3}" th:text="${stat.count}"></span>
+                    </td>
+                    <td th:text="${j.nom}"></td>
+                    <td th:text="${j.scoreTotal}"></td>
+                    <td th:text="${j.partiesGagnees}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
